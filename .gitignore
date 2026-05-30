@@ -1,0 +1,11 @@
+# 排除与作品集无关的文件夹
+生日ccctttyyy/
+
+# 排除系统文件
+.gitattributes
+Thumbs.db
+.DS_Store
+
+# 排除临时文件
+*.tmp
+*.temp

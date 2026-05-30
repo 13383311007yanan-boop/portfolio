@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王雅楠 Evelyn | 内容创作者</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-card-hover: #222230;
+            --text-primary: #f5f5f7;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --accent-primary: #ff6b4a;
+            --accent-secondary: #ff8f70;
+            --accent-gradient: linear-gradient(135deg, #ff6b4a 0%, #ff9a5a 50%, #ffb87a 100%);
+            --accent-glow: rgba(255, 107, 74, 0.3);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Noto Sans SC', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--bg-card); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+
+        /* 导航栏 */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: var(--transition-smooth);
+        }
+
+        /* 页面容器 */
+        .page {
+            min-height: 100vh;
+            padding: 120px 60px 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .page.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        /* ==================== 首页 Hero ==================== */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-greeting {
+            font-size: 1.1rem;
+            color: var(--accent-primary);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.3s;
+        }
+
+        .hero-name {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.5s;
+        }
+
+        .hero-name span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.7s;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.9s;
+        }
+
+        .hero-tag {
+            padding: 10px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 30px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            transition: var(--transition-bounce);
+        }
+
+        .hero-tag:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .hero-slogan {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1s;
+            line-height: 1.8;
+        }
+
+        .hero-slogan strong {
+            color: var(--accent-primary);
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1.1s;
+        }
+
+        .btn {
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition-bounce);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-primary);
+            background: var(--bg-card);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            filter: blur(80px);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            bottom: 20%;
+            right: 10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 154, 90, 0.2) 0%, transparent 70%);
+            filter: blur(80px);
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.5s;
+        }
+
+        .scroll-hint .mouse {
+            width: 24px;
+            height: 38px;
+            border: 2px solid var(--text-muted);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-hint .mouse::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--accent-primary);
+            border-radius: 2px;
+            animation: scrollDown 2s ease-in-out infinite;
+        }
+
+        /* ==================== 关于我 - 学校经历 ==================== */
+        #education .education-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+
+        .education-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 74, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .education-photo {
+            position: relative;
+            min-height: 400px;
+            overflow: hidden;
+        }
+
+        .education-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .education-card:hover .education-photo img {
+            transform: scale(1.05);
+        }
+
+        .education-photo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(to top, var(--bg-card) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .education-photo .school-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            font-weight: 500;
+            z-index: 2;
+        }
+
+        .education-body {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .education-info h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .education-info p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .education-period {
+            background: var(--bg-secondary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            white-space: nowrap;
+        }
+
+        .education-desc {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .education-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .education-stat {
+            text-align: center;
+        }
+
+        .education-stat-value {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+
+        .education-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .education-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .education-tag {
+            padding: 6px 14px;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* 第二张卡片图文反转 */
+        .education-card.reverse {
+            direction: rtl;
+        }
+
+        .education-card.reverse > * {
+            direction: ltr;
+        }
+
+        @media (max-width: 900px) {
+            .education-card,
+            .education-card.reverse {
+                grid-template-columns: 1fr;
+                direction: ltr;
+            }
+
+            .education-photo {
+                min-height: 250px;
+            }
+
+            .education-body {
+                padding: 30px;
+            }
+
+            .education-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ==================== 获奖经历 ==================== */
+        #awards {
+            padding-bottom: 100px;
+        }
+
+        /* 国家级奖项突出展示 */
+        .award-hero {
+            background: linear-gradient(135deg, rgba(255, 107, 74, 0.12) 0%, rgba(255, 154, 90, 0.06) 50%, rgba(255, 184, 122, 0.03) 100%);
+            border: 1px solid rgba(255, 107, 74, 0.25);
+            border-radius: 28px;
+            padding: 50px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .award-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 74, 0.15) 0%, transparent 70%);
+            filter: blur(60px);
+            pointer-events: none;
+        }
+
+        .award-hero-badge {
+            width: 120px;
+            height: 120px;
+            background: var(--accent-gradient);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px var(--accent-glow);
+            position: relative;
+            z-index: 1;
+        }
+
+        .award-hero-badge .badge-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+
+        .award-hero-badge .badge-text {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        .award-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .award-hero-level {
+            display: inline-block;
+            padding: 6px 18px;
+            background: var(--accent-gradient);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .award-hero-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .award-hero-prize {
+            font-size: 1.3rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .award-hero-desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .award-hero-meta {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .award-hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 分隔标题 */
+        .awards-divider {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .awards-divider::before,
+        .awards-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-subtle);
+        }
+
+        .awards-divider span {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .award-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .award-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .award-card:hover::before {
+            opacity: 1;
+        }
+
+        .award-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 74, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .award-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .award-level {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(255, 107, 74, 0.15);
+            color: var(--accent-primary);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .award-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .award-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .award-year {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .award-year::before {
+            content: '📅';
+            font-size: 0.9rem;
+        }
+
+        /* 荣誉墙统计 */
+        .awards-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .award-summary-item {
+            background: linear-gradient(135deg, rgba(255, 107, 74, 0.1) 0%, rgba(255, 154, 90, 0.05) 100%);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .award-summary-number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .award-summary-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .award-hero {
+                grid-template-columns: 1fr;
+                padding: 35px;
+                text-align: center;
+            }
+
+            .award-hero-badge {
+                margin: 0 auto;
+            }
+
+            .award-hero-title {
+                font-size: 1.5rem;
+            }
+
+            .award-hero-meta {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .awards-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .award-summary-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* ==================== 关于我 - 实习经历 ==================== */
+        #experience .experience-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .experience-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition-bounce);
+            position: relative;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 107, 74, 0.3);
+        }
+
+        .experience-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .experience-company {
+            font-size: 0.9rem;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+        }
+
+        .experience-position {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .experience-period {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .experience-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .experience-highlights {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .experience-highlight {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .experience-highlight::before {
+            content: '→';
+            color: var(--accent-primary);
+        }
+
+        .skills-section {
+            margin-top: 80px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .skill-category h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--accent-primary);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-item {
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .skill-item:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+        }
+
+        /* ==================== 作品集 - 全新设计 ==================== */
+        #portfolio {
+            padding-bottom: 120px;
+        }
+
+        .portfolio-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .portfolio-intro strong {
+            color: var(--accent-primary);
+        }
+
+        /* Tab 切换 */
+        .portfolio-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .portfolio-tab {
+            padding: 12px 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 30px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-bounce);
+        }
+
+        .portfolio-tab:hover, .portfolio-tab.active {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* 作品卡片 - 金句展示 */
+        .works-container {
+            display: none;
+        }
+
+        .works-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .work-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .work-card:hover {
+            border-color: rgba(255, 107, 74, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .work-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .work-category {
+            padding: 6px 16px;
+            background: var(--accent-gradient);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .work-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .work-title {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        /* 金句展示 */
+        .work-quote {
+            position: relative;
+            padding: 30px 40px;
+            background: linear-gradient(135deg, rgba(255, 107, 74, 0.1) 0%, rgba(255, 154, 90, 0.05) 100%);
+            border-left: 4px solid var(--accent-primary);
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 25px;
+        }
+
+        .work-quote::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-family: var(--font-display);
+            font-size: 4rem;
+            color: var(--accent-primary);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .work-quote p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 展开全文 */
+        .work-full {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .work-full.expanded {
+            max-height: 2000px;
+        }
+
+        .work-full-content {
+            padding-top: 25px;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 25px;
+            color: var(--text-secondary);
+            line-height: 2;
+            font-size: 1rem;
+        }
+
+        .work-expand-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 12px;
+            color: var(--accent-primary);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            margin-top: 20px;
+        }
+
+        .work-expand-btn:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .work-expand-btn svg {
+            transition: transform 0.3s ease;
+        }
+
+        .work-expand-btn.expanded svg {
+            transform: rotate(180deg);
+        }
+
+        /* 公众号系列 */
+        .series-title {
+            margin-bottom: 25px;
+        }
+
+        .series-title h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .series-title p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* 横向交叠滑动卡片容器 */
+        .wechat-slider {
+            position: relative;
+            margin-bottom: 50px;
+            padding: 20px 0 30px 0;
+        }
+
+        .wechat-slider-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            perspective: 1200px;
+            min-height: 380px;
+        }
+
+        /* 交叠卡片 */
+        .wechat-slide-card {
+            width: 300px;
+            min-width: 300px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .wechat-slide-card:not(:first-child) {
+            margin-left: -60px;
+        }
+
+        .wechat-slide-card:hover {
+            transform: translateY(-20px) scale(1.08);
+            z-index: 10;
+            border-color: var(--accent-primary);
+            box-shadow: 0 25px 60px rgba(255, 107, 74, 0.25);
+        }
+
+        .wechat-slide-card.active {
+            transform: translateY(-15px) scale(1.05);
+            z-index: 5;
+            border-color: rgba(255, 107, 74, 0.5);
+            box-shadow: 0 20px 50px rgba(255, 107, 74, 0.15);
+        }
+
+        /* 非活跃卡片压暗 */
+        .wechat-slider-wrapper:hover .wechat-slide-card:not(:hover) {
+            opacity: 0.6;
+            filter: brightness(0.7);
+        }
+
+        .wechat-slider-wrapper:hover .wechat-slide-card:hover {
+            opacity: 1;
+            filter: brightness(1);
+        }
+
+        .wechat-slide-cover {
+            width: 100%;
+            height: 200px;
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wechat-slide-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.5s ease;
+        }
+
+        .wechat-slide-card:hover .wechat-slide-cover img {
+            transform: scale(1.05);
+        }
+
+        .wechat-slide-cover .placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255, 107, 74, 0.1) 0%, rgba(255, 154, 90, 0.05) 100%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .wechat-slide-cover .placeholder span {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .wechat-slide-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 10px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: var(--accent-primary);
+        }
+
+        .wechat-slide-content {
+            padding: 18px;
+        }
+
+        .wechat-slide-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .wechat-slide-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .wechat-slide-meta .read-btn {
+            color: var(--accent-primary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* 滑动提示 */
+        .slider-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .slider-hint svg {
+            animation: slideHint 2s ease-in-out infinite;
+        }
+
+        @keyframes slideHint {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(8px); }
+        }
+
+        @media (max-width: 768px) {
+            .wechat-slide-card {
+                width: 260px;
+                min-width: 260px;
+            }
+
+            .wechat-slide-card:not(:first-child) {
+                margin-left: -40px;
+            }
+
+            .wechat-slide-cover {
+                height: 170px;
+            }
+
+            .wechat-slider-wrapper {
+                min-height: 340px;
+            }
+        }
+
+        /* ==================== 联系方式 ==================== */
+        #contact {
+            text-align: center;
+        }
+
+        .contact-intro {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto 50px;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 35px 30px;
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition-bounce);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 50px rgba(255, 107, 74, 0.2);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+
+        .contact-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .contact-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: var(--accent-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: var(--transition-bounce);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .contact-cta:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px var(--accent-glow);
+        }
+
+        /* ==================== 页脚 ==================== */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            transition: var(--transition-bounce);
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent-gradient);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ==================== 动画 ==================== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        @keyframes scrollDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            50% { transform: translateX(-50%) translateY(10px); opacity: 0.5; }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav {
+                padding: 15px 25px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 30px;
+                gap: 25px;
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: var(--transition-smooth);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .page {
+                padding: 100px 25px 60px;
+            }
+
+            .hero-name {
+                font-size: 3rem;
+            }
+
+            .hero-title {
+                font-size: 1.2rem;
+            }
+
+            .hero-tags {
+                gap: 12px;
+            }
+
+            .hero-tag {
+                padding: 8px 18px;
+                font-size: 0.85rem;
+            }
+
+            .hero-slogan {
+                font-size: 1rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .work-card {
+                padding: 25px;
+            }
+
+            .work-title {
+                font-size: 1.3rem;
+            }
+
+            .work-quote {
+                padding: 20px 25px;
+            }
+
+            .work-quote p {
+                font-size: 1rem;
+            }
+
+            .scroll-hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <a href="#home" class="nav-logo">Evelyn.</a>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">首页</a></li>
+            <li><a href="#education">学校经历</a></li>
+            <li><a href="#awards">获奖经历</a></li>
+            <li><a href="#experience">实习经历</a></li>
+            <li><a href="#portfolio">作品集</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+        <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- 首页 Hero -->
+    <section id="home" class="page">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-greeting">你好，我是</p>
+            <h1 class="hero-name">王雅楠 <span>Evelyn</span></h1>
+            <p class="hero-title">内容创作者 · 国际传播</p>
+            <div class="hero-tags">
+                <span class="hero-tag">有想法</span>
+                <span class="hero-tag">有效率</span>
+                <span class="hero-tag">AI赋能创作</span>
+            </div>
+            <p class="hero-slogan">
+                善于把灵感交付AI实现<br>
+                <strong>用文字讲述故事，用镜头捕捉瞬间</strong>
+            </p>
+            <div class="hero-cta">
+                <a href="#portfolio" class="btn btn-primary">浏览作品</a>
+                <a href="#contact" class="btn btn-secondary">联系我</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <div class="mouse"></div>
+            <span>向下滚动</span>
+        </div>
+    </section>
+
+    <!-- 学校经历 -->
+    <section id="education" class="page">
+        <div class="container">
+            <h2 class="section-title">学校经历</h2>
+            <div class="education-grid">
+                <!-- 南京大学 -->
+                <div class="education-card">
+                    <div class="education-photo">
+                        <img src="nju-campus.jpg" alt="南京大学校园">
+                        <span class="school-badge">985 · 双一流</span>
+                    </div>
+                    <div class="education-body">
+                        <div class="education-header">
+                            <div class="education-info">
+                                <h3>南京大学</h3>
+                                <p>新闻传播学院 · 国际传播专业（硕士）</p>
+                            </div>
+                            <span class="education-period">2025.09 - 2028.06</span>
+                        </div>
+                        <p class="education-desc">
+                            GPA：3.7<br>
+                            主修课程：AI+产品创新课、媒介经营管理（87）、人工智能通识基础（90）、时评写作、未来编辑部（90）、智媒叙事、传播学理论基础、新闻传播法规与政策（90）
+                        </p>
+                        <div class="education-stats">
+                            <div class="education-stat">
+                                <div class="education-stat-value">3.7</div>
+                                <div class="education-stat-label">GPA</div>
+                            </div>
+                            <div class="education-stat">
+                                <div class="education-stat-value">90+</div>
+                                <div class="education-stat-label">多门高分课程</div>
+                            </div>
+                            <div class="education-stat">
+                                <div class="education-stat-value">985</div>
+                                <div class="education-stat-label">顶尖学府</div>
+                            </div>
+                        </div>
+                        <div class="education-tags">
+                            <span class="education-tag">AI+产品创新</span>
+                            <span class="education-tag">智媒叙事</span>
+                            <span class="education-tag">国际传播</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 中国石油大学 -->
+                <div class="education-card reverse">
+                    <div class="education-photo">
+                        <img src="upc-campus.jpg" alt="中国石油大学校园">
+                        <span class="school-badge">211 · 双一流</span>
+                    </div>
+                    <div class="education-body">
+                        <div class="education-header">
+                            <div class="education-info">
+                                <h3>中国石油大学（华东）</h3>
+                                <p>外国语学院 · 英语语言文学专业（本科）</p>
+                            </div>
+                            <span class="education-period">2021.09 - 2025.06</span>
+                        </div>
+                        <p class="education-desc">
+                            GPA：3.9<br>
+                            连续三年荣获校综合优秀一等奖学金、二等奖学金、三等奖学金，以及社会工作奖学金、文体奖学金。连续三年荣获优秀学生、优秀学生干部、优秀共青团员、新闻宣传先进个人等荣誉称号。
+                        </p>
+                        <div class="education-stats">
+                            <div class="education-stat">
+                                <div class="education-stat-value">3.9</div>
+                                <div class="education-stat-label">GPA</div>
+                            </div>
+                            <div class="education-stat">
+                                <div class="education-stat-value">3年</div>
+                                <div class="education-stat-label">连续奖学金</div>
+                            </div>
+                            <div class="education-stat">
+                                <div class="education-stat-value">专八</div>
+                                <div class="education-stat-label">英语专业八级</div>
+                            </div>
+                        </div>
+                        <div class="education-tags">
+                            <span class="education-tag">跨文化交际</span>
+                            <span class="education-tag">英语专八</span>
+                            <span class="education-tag">学术写作</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 获奖经历 -->
+    <section id="awards" class="page">
+        <div class="container">
+            <h2 class="section-title">获奖经历</h2>
+            
+            <!-- 国家级奖项突出展示 -->
+            <div class="award-hero">
+                <div class="award-hero-badge">
+                    <span class="badge-icon">🏆</span>
+                    <span class="badge-text">国家级</span>
+                </div>
+                <div class="award-hero-content">
+                    <span class="award-hero-level">🏆 国家级奖项 ①</span>
+                    <h3 class="award-hero-title">全国大学生计算机大赛 · 微电影赛道</h3>
+                    <p class="award-hero-prize">国家二等奖 —《"医"梦千年》</p>
+                    <p class="award-hero-desc">
+                        聚焦中医文化传承核心主题，主导创作微电影《"医"梦千年》。深入挖掘中医千年传承脉络，将望闻问切、中药炮制、经络调理等传统中医元素自然融入剧情。负责创意构思、脚本撰写、镜头规划等核心工作。
+                    </p>
+                    <div class="award-hero-meta">
+                        <span>📅 2023.06 - 2023.12</span>
+                        <span>🎬 4人团队创作</span>
+                        <span>📝 负责创意构思 / 脚本撰写 / 镜头规划</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="award-hero">
+                <div class="award-hero-badge">
+                    <span class="badge-icon">🏆</span>
+                    <span class="badge-text">国家级</span>
+                </div>
+                <div class="award-hero-content">
+                    <span class="award-hero-level">🏆 国家级奖项 ②</span>
+                    <h3 class="award-hero-title">第七届全国高校大学生微电影大赛</h3>
+                    <p class="award-hero-prize">国家二等奖 —《石光》</p>
+                    <p class="award-hero-desc">
+                        讲述一名石油专业学生通过偶然发现的《石光日记》，与老一辈石油人展开跨时空对话的故事。影片以"讲好中国故事"为宗旨，聚焦石油行业的家国情怀与职业精神，以主角的思想转变为主线，激发观众对行业文化的认同感。
+                    </p>
+                    <div class="award-hero-meta">
+                        <span>📅 2023</span>
+                        <span>🎬 团队创作</span>
+                        <span>📝 创意生成 / 分镜头脚本 / 道具布置 / 后期剪辑</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 荣誉统计 -->
+            <div class="awards-summary">
+                <div class="award-summary-item">
+                    <div class="award-summary-number">2</div>
+                    <div class="award-summary-label">国家级奖项</div>
+                </div>
+                <div class="award-summary-item">
+                    <div class="award-summary-number">5</div>
+                    <div class="award-summary-label">优秀创作奖</div>
+                </div>
+                <div class="award-summary-item">
+                    <div class="award-summary-number">1</div>
+                    <div class="award-summary-label">专业八级</div>
+                </div>
+                <div class="award-summary-item">
+                    <div class="award-summary-number">1</div>
+                    <div class="award-summary-label">计算机二级</div>
+                </div>
+            </div>
+
+            <!-- 其他奖项 -->
+            <div class="awards-divider">
+                <span>其他荣誉与证书</span>
+            </div>
+
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-icon">✍️</div>
+                    <span class="award-level">校级</span>
+                    <h3 class="award-title">优秀创作奖</h3>
+                    <p class="award-desc">在校融媒体中心期间，主导策划的5篇推文获校级优秀创作奖，作品总浏览量突破80万。</p>
+                    <p class="award-year">2022.03 - 2024.12</p>
+                </div>
+
+                <div class="award-card">
+                    <div class="award-icon">📚</div>
+                    <span class="award-level">专业证书</span>
+                    <h3 class="award-title">英语专业八级</h3>
+                    <p class="award-desc">英语语言文学专业，通过英语专业八级考试，具备扎实的跨文化交际与学术写作能力。</p>
+                    <p class="award-year">2024</p>
+                </div>
+
+                <div class="award-card">
+                    <div class="award-icon">💻</div>
+                    <span class="award-level">技能证书</span>
+                    <h3 class="award-title">计算机二级证书</h3>
+                    <p class="award-desc">持有计算机二级证书，精通Office全家桶，熟练掌握Canva、剪映、Pr等设计与剪辑软件。</p>
+                    <p class="award-year">已取得</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实习经历 -->
+    <section id="experience" class="page">
+        <div class="container">
+            <h2 class="section-title">实习经历</h2>
+            <div class="experience-list">
+                <div class="experience-card">
+                    <div class="experience-icon">🔍</div>
+                    <p class="experience-company">核真录公众号</p>
+                    <h3 class="experience-position">国际时政事实核查组调查员</h3>
+                    <p class="experience-period">2025.09 - 2025.12</p>
+                    <p class="experience-desc">
+                        主导国际时政热点新闻事实核查项目，针对全球经济政策、科技动态等高频争议话题，建立系统化核查机制，有效解决国际信息真伪难辨的核心痛点。整合官方数据库、国际机构报告、多语种媒体、卫星图像等权威信源，负责从信息采集到内容交付的全流程闭环，将零散信息转化为结构化、可视化内容模板，平均单篇报告产出时间缩短30%。
+                    </p>
+                    <div class="experience-highlights">
+                        <p class="experience-highlight">产出《核查 | TikTok被"卖"给美国？断章取义！》等爆款报道</p>
+                        <p class="experience-highlight">产出《核查 | "东京湾变恒河"？日本引入50万印度人计划真相如何？》</p>
+                        <p class="experience-highlight">单篇报告产出时间缩短30%</p>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-icon">🎬</div>
+                    <p class="experience-company">青岛电视台</p>
+                    <h3 class="experience-position">短视频方向记者</h3>
+                    <p class="experience-period">2025.03 - 2025.06</p>
+                    <p class="experience-desc">
+                        负责QTV视频号频道的短视频内容策划与拍摄剪辑工作。参与视频策划与拍摄30余条、独立负责现场活动10余次、现场拍摄、后期剪辑、内容发布全链路执行。深度参与青岛市校运会全程拍摄与素材剪辑，挖掘现场温情瞬间，持续优化内容结构，聚焦短平快、强情绪、高共鸣的创作逻辑，系统性打造系列化垂类内容。
+                    </p>
+                    <div class="experience-highlights">
+                        <p class="experience-highlight">产出《在父亲肩上笑开花》等多条轻量化爆款短视频</p>
+                        <p class="experience-highlight">产出《捕捉校运会最感人的一瞬》等温情作品</p>
+                        <p class="experience-highlight">内容平均播放量达3w+，单条最高播放量突破15w</p>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-icon">✨</div>
+                    <p class="experience-company">校融媒体中心</p>
+                    <h3 class="experience-position">新媒体编辑部部长</h3>
+                    <p class="experience-period">2022.03 - 2024.12</p>
+                    <p class="experience-desc">
+                        全面负责校级官方新媒体矩阵（小红书、哔哩哔哩、微信公众号、微博）的战略规划与日常运营。主导策划并执行微信推文70+、小红书推文50+，作品总浏览量突破80万，5篇推文获校级优秀创作奖。牵头创建"信件工作室"，领导6人内容制作团队，围绕"家书"、"给自己的一封信"、"给他/她的一封信"等创作主题，搜集在校生的真实表达。
+                    </p>
+                    <div class="experience-highlights">
+                        <p class="experience-highlight">微信推文70+、小红书推文50+，总浏览量突破80万</p>
+                        <p class="experience-highlight">创建"信件工作室"，内容总浏览量10w+</p>
+                        <p class="experience-highlight">单场直播最高观看量达2万+</p>
+                        <p class="experience-highlight">新媒体矩阵粉丝总量增长35%，地区高校媒体影响力排名由第8位提升至前3位</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技能展示 -->
+            <div class="skills-section">
+                <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 30px;">创作能力</h3>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>内容创作</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">文案撰写</span>
+                            <span class="skill-item">公众号运营</span>
+                            <span class="skill-item">选题策划</span>
+                            <span class="skill-item">短视频制作</span>
+                            <span class="skill-item">新闻核查</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>AI赋能</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">ChatGPT</span>
+                            <span class="skill-item">Claude</span>
+                            <span class="skill-item">Kimi</span>
+                            <span class="skill-item">AI辅助写作</span>
+                            <span class="skill-item">prompt优化</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>视觉呈现</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">图文排版</span>
+                            <span class="skill-item">Canva设计</span>
+                            <span class="skill-item">Pr剪辑</span>
+                            <span class="skill-item">剪映</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>语言能力</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">英语专八</span>
+                            <span class="skill-item">跨文化传播</span>
+                            <span class="skill-item">学术写作</span>
+                            <span class="skill-item">多语种信息整合</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品集 -->
+    <section id="portfolio" class="page">
+        <div class="container">
+            <h2 class="section-title">作品集</h2>
+            
+            <p class="portfolio-intro">
+                每篇作品都有一段打动人心的文字，<strong>点击展开</strong>，阅读完整内容
+            </p>
+            
+            <!-- Tab 切换 -->
+            <div class="portfolio-tabs">
+                <button class="portfolio-tab active" data-tab="writing">文字作品</button>
+                <button class="portfolio-tab" data-tab="wechat">公众号文章</button>
+            </div>
+
+            <!-- 文字作品 -->
+            <div class="works-container active" id="writing">
+                <div class="work-card">
+                    <div class="work-card-header">
+                        <span class="work-category">影评</span>
+                        <span class="work-meta">2024</span>
+                    </div>
+                    <h3 class="work-title">《给阿嬷的情书》影评</h3>
+                    <div class="work-quote">
+                        <p>一枝草，一点露。<br>万物来如风雨，去似微尘。</p>
+                    </div>
+                    <div class="work-full">
+                        <div class="work-full-content">
+                            闽南有句老话，"一枝草，一点露"。意思是，每一棵草，上天都会分给它一滴露水。露水可能只是想滋润小草一点，而每一秒都迫切地凝在一起；小草可能只是为了等待明天的露水，而日复一日强劲地向上生长。<br><br>
+                            《给阿嬷的情书》，看完之后才发现，这封"情书"的寄信人、收信人、代笔人，其实是三个不同的人，却是同一颗心。<br><br>
+                            郑木生：一根折断的木头。1945年，十七岁的他和富家女淑柔在"营老爷"的乡俗里一见钟情。为了躲壮丁，也为了挣出路，他去了南洋。他在轮船上烧锅炉，在曼谷街头蹬三轮，修铁路，打散工。他省下的每一分钱都寄回家，自己舍不得吃穿。最后为了救被抢劫的邻船，跟歹徒搏斗，被铁锨重伤落水溺亡。他终于攒够了回乡的钱，却把命丢在异乡码头。<br><br>
+                            谢南枝：一根接力的树枝。她一封一封把信写得比木生本人还要像木生。是她在写给淑柔的信中，一笔一画地学会了什么叫牵挂，什么叫"母亲"。两个从未见过面的女人，以木生之名为纽带，在彼此的生命里互为灯塔。<br><br>
+                            叶淑柔：一棵扎根的树。她做的，好像只是一件事：等。等了一年又一年，等了一辈子。丈夫寄回来的饼干、咸猪肉，她都分给乡亲。她不知道木生早已不在，命运兜了一个诡谲的圈。<br><br>
+                            木生枝、枝生叶。一枝草，一滴露。向死而生，不过如此——我们终将逝去，但在那之前，我们选择认真地去爱、去活、去扎根。
+                        </div>
+                    </div>
+                    <button class="work-expand-btn" onclick="toggleWork(this)">
+                        <span>展开全文</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-card-header">
+                        <span class="work-category">观点</span>
+                        <span class="work-meta">2024</span>
+                    </div>
+                    <h3 class="work-title">"蟹"非蟹，只见标签早已成为网络常态</h3>
+                    <div class="work-quote">
+                        <p>事实本身反而离我们越来越远，<br>只见标签早已成了网络常态。</p>
+                    </div>
+                    <div class="work-full">
+                        <div class="work-full-content">
+                            一只摆在大学食堂的帝王蟹，意外照出了这个时代的浮躁和焦虑。近日，南京大学食堂一只标价999元的帝王蟹成了网络议论焦点。羡慕者有之，然而更多的还是质疑声。部分媒体和网友纷纷表示——"这还叫大学食堂吗？""鼓励学生追逐高消费不可取！"<br><br>
+                            这种不满，表面是冲着帝王蟹，实际指向的是它所代表的那套价值标准。网友反感的是"999元"的价格标签，是"帝王"这种奢靡、霸气的称号，更是用价格、用物质来衡量一切的风气。<br><br>
+                            然而事实是，在南大食堂，帝王蟹并非主角，更常见的是1分钱的暖心早餐、7元的"小蓝鲸"学子套餐、0.4元的平价素菜等等。南大学生也表示："学校尝试多样化的食物值得鼓励"。可见，他们对"帝王蟹"更多抱持的是一种平常心。<br><br>
+                            "南大帝王蟹"如此，"大同四中一根淀粉肠引发的讨论"如此，胖猫事件中"高举纯爱大旗"如此，甚至"八个瑞士卷"怎么分都能上热搜。这些琐事之所以能掀起舆论巨浪，根源在于它们论的早已不是事件本身，而是被抽空、被简化的情绪符号。<br><br>
+                            说到底，我们要对抗的不是某个具体商品，而是那种用消费水平来衡量人生价值的思维定式。
+                        </div>
+                    </div>
+                    <button class="work-expand-btn" onclick="toggleWork(this)">
+                        <span>展开全文</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-card-header">
+                        <span class="work-category">新闻评论</span>
+                        <span class="work-meta">2024</span>
+                    </div>
+                    <h3 class="work-title">香港大火之后</h3>
+                    <div class="work-quote">
+                        <p>到底要多少的生命代价，<br>才能让我们居安思危？</p>
+                    </div>
+                    <div class="work-full">
+                        <div class="work-full-content">
+                            11月26日下午2点51分，香港大埔宏福苑发生严重火灾，火势掀天而起，吞噬7栋大楼，逾百人遇难。这场火灾被列为五级火灾，是香港自2008年以来的首次，也是自1948年以来最致命的一场。<br><br>
+                            火并非从天而降，而是在一个个隐患中、一次次"呼救"无果中长出来的。居民早在维修工程开始之时就强烈反对同时翻修八栋，工程师也发现该维修工程不符合防火标准并向多个部门反映，回应他的依然是沉默。无数次火灾前的"呼救"，换来的不是整改，而是沉默，百余人的生命正是如此被推向悬崖。<br><br>
+                            通过大火发生前一次次的制度失灵，我们看到，在某些环节里、在密集、巨大而冰冷的城市机器中，人的声音太小、生命的温度太薄。工人的一支烟、监管者的置之不理、劳工处以及房屋署的一次搁置，都深深牵动着居民的生命。然而，这些对于身在其位的人却是不可见的。<br><br>
+                            大火过后，我们深刻体会着"我们同欢乐，我们同忍受，我们怀着同样的期待"；但希望在下次危机之前，我们能真正体悟到"我们同风雨，我们共追求"。
+                        </div>
+                    </div>
+                    <button class="work-expand-btn" onclick="toggleWork(this)">
+                        <span>展开全文</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-card-header">
+                        <span class="work-category">随笔</span>
+                        <span class="work-meta">2023</span>
+                    </div>
+                    <h3 class="work-title">游记随笔</h3>
+                    <div class="work-quote">
+                        <p>时间不是流水，去过无痕；<br>而是一列有站点的车。</p>
+                    </div>
+                    <div class="work-full">
+                        <div class="work-full-content">
+                            一段旅程，可能重要的不是目的地。<br><br>
+                            窗外灿灿阳光下的油菜花和簇簇长起来的绿苗，小溪流过乡村尖尖顶的小楼房。碧蓝的湿地上海鸥低飞。蓝灰绿色的沙一闪而过。是静静的小镇车站，绿色的高速栏杆。一望无际田地里成点的小人。是远远的在雾里的高塔。错落有致、鳞次栉比的红房顶。是与开阔江上满满的货船擦肩而过。再去看手机定位时发现，哇，长江诶。<br><br>
+                            当顺着风看去时，能看到很远很远，公路与天相接，发绿芽的垂杨柳到远方连绵的山脉。这时耳机里旋律刚好攀爬到最高点，它唱"而长野的天，依旧那么暖，风吹起了从前"。没有别的，就是幸福。幸福到不自觉地笑。<br><br>
+                            才发觉时间不是流水，去过无痕。而是一列有站点的车。尽管有终点，但你可以选择某个地点，走走看看。回忆也不是经历过的所有事，而是像家一样的房子，住着那些人，那些地点。<br><br>
+                            第一次感觉，青春可以被握住，而且鲜活地正在跳动。耳机里唱着"别让心中的光变得暗淡，飞过湖泊与高山"。
+                        </div>
+                    </div>
+                    <button class="work-expand-btn" onclick="toggleWork(this)">
+                        <span>展开全文</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 公众号文章 -->
+            <div class="works-container" id="wechat">
+                <!-- 见字如面系列 -->
+                <div class="series-title">
+                    <h3>📖 见字如面 系列</h3>
+                    <p>在校融媒体中心期间，我组织创办"信件工作室"，撰写全套文案。这是我最用心的创作系列。</p>
+                </div>
+
+                <div class="wechat-slider">
+                    <div class="wechat-slider-wrapper">
+                        <a href="https://mp.weixin.qq.com/s/WCDuinHV__2ny0aRjJbrXA" target="_blank" class="wechat-slide-card">
+                            <div class="wechat-slide-cover">
+                                <img src="见字如面1.png" alt="见字如面 · 第一封">
+                                <span class="wechat-slide-tag">信件工作室</span>
+                            </div>
+                            <div class="wechat-slide-content">
+                                <h4 class="wechat-slide-title">见字如面 · 第一封</h4>
+                                <div class="wechat-slide-meta">
+                                    <span>公众号</span>
+                                    <span class="read-btn">阅读 →</span>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="https://mp.weixin.qq.com/s/lMeGR_OqpBKRWP-PGkgOHA" target="_blank" class="wechat-slide-card">
+                            <div class="wechat-slide-cover">
+                                <img src="见字如面2.png" alt="见字如面 · 第二封">
+                                <span class="wechat-slide-tag">信件工作室</span>
+                            </div>
+                            <div class="wechat-slide-content">
+                                <h4 class="wechat-slide-title">见字如面 · 第二封</h4>
+                                <div class="wechat-slide-meta">
+                                    <span>公众号</span>
+                                    <span class="read-btn">阅读 →</span>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="https://mp.weixin.qq.com/s/yyWMmoaJvfeBEUOnVZXRLQ" target="_blank" class="wechat-slide-card">
+                            <div class="wechat-slide-cover">
+                                <img src="见字如面3.png" alt="见字如面 · 第三封">
+                                <span class="wechat-slide-tag">信件工作室</span>
+                            </div>
+                            <div class="wechat-slide-content">
+                                <h4 class="wechat-slide-title">见字如面 · 第三封</h4>
+                                <div class="wechat-slide-meta">
+                                    <span>公众号</span>
+                                    <span class="read-btn">阅读 →</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="slider-hint">
+                        <span>悬停卡片查看详情</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 其他文章 -->
+                <div class="series-title">
+                    <h3>✍️ 其他文章</h3>
+                </div>
+
+                <div class="wechat-slider">
+                    <div class="wechat-slider-wrapper">
+                        <a href="https://mp.weixin.qq.com/s/odaRGAKRjsuiBvTlPhNGSA" target="_blank" class="wechat-slide-card">
+                            <div class="wechat-slide-cover">
+                                <img src="推文1.png" alt="推文一">
+                            </div>
+                            <div class="wechat-slide-content">
+                                <h4 class="wechat-slide-title">推文 · 篇目一</h4>
+                                <div class="wechat-slide-meta">
+                                    <span>公众号</span>
+                                    <span class="read-btn">阅读 →</span>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="https://mp.weixin.qq.com/s/eL5OUHrmpnbHkCsJQL2pLQ" target="_blank" class="wechat-slide-card">
+                            <div class="wechat-slide-cover">
+                                <img src="推文2.png" alt="推文二">
+                            </div>
+                            <div class="wechat-slide-content">
+                                <h4 class="wechat-slide-title">推文 · 篇目二</h4>
+                                <div class="wechat-slide-meta">
+                                    <span>公众号</span>
+                                    <span class="read-btn">阅读 →</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 新闻核查 -->
+                <div class="series-title">
+                    <h3>🔍 新闻核查作品</h3>
+                </div>
+
+                <div class="wechat-slider">
+                    <div class="wechat-slider-wrapper">
+                        <a href="https://mp.weixin.qq.com/s/TpHBvppRgBD6ulQhHkNXlA" target="_blank" class="wechat-slide-card">
+                            <div class="wechat-slide-cover">
+                                <div class="placeholder"><span>🔍</span>核查</div>
+                                <span class="wechat-slide-tag">事实核查</span>
+                            </div>
+                            <div class="wechat-slide-content">
+                                <h4 class="wechat-slide-title">核查 | TikTok被"卖"给美国？断章取义！</h4>
+                                <div class="wechat-slide-meta">
+                                    <span>核真录</span>
+                                    <span class="read-btn">阅读 →</span>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="http://mp.weixin.qq.com/s?search_click_id=13349714906735430319-1779438398206-9721105424&__biz=MzI5NTkwOTU0Ng==&mid=2247492590&idx=1&sn=318d7c64991cc97225c5e485e9907a1b&chksm=ed3fd362741b9f16cab5390fe3ec79a478ea890c9ff1fce7082a16329c6bc46d2f4aa488b608&scene=7#rd" target="_blank" class="wechat-slide-card">
+                            <div class="wechat-slide-cover">
+                                <div class="placeholder"><span>🔍</span>核查</div>
+                                <span class="wechat-slide-tag">事实核查</span>
+                            </div>
+                            <div class="wechat-slide-content">
+                                <h4 class="wechat-slide-title">核查 | "东京湾变恒河"？日本引入50万印度人计划真相</h4>
+                                <div class="wechat-slide-meta">
+                                    <span>核真录</span>
+                                    <span class="read-btn">阅读 →</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="page">
+        <div class="container">
+            <h2 class="section-title">联系我</h2>
+            <p class="contact-intro">
+                如果你对我的作品感兴趣，或者想要合作创作，欢迎联系我。<br>
+                我期待与你一起创造有价值的内容。
+            </p>
+            
+            <div class="contact-cards">
+                <a href="mailto:13383311007@163.com" class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <p class="contact-label">邮箱</p>
+                    <p class="contact-value">13383311007@163.com</p>
+                </a>
+                
+                <a href="#" class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <p class="contact-label">微信</p>
+                    <p class="contact-value">Evelyn_Wang</p>
+                </a>
+                
+                <a href="https://xhslink.com/m/11l8HEjXCex" target="_blank" class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <p class="contact-label">小红书</p>
+                    <p class="contact-value">@Evelynn</p>
+                </a>
+            </div>
+
+            <a href="mailto:13383311007@163.com" class="contact-cta">
+                发送邮件
+                <span>→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-social">
+            <a href="#" title="微信公众号">微</a>
+            <a href="#" title="小红书">红</a>
+            <a href="#" title="B站">B</a>
+        </div>
+        <p>© 2024 王雅楠 Evelyn. 用心创作，每一篇。</p>
+    </footer>
+
+    <script>
+        // 导航切换
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // 滚动监听 - 高亮导航
+        const sections = document.querySelectorAll('section');
+        const navLinksItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinksItems.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 页面滚动动画
+        const pages = document.querySelectorAll('.page');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        pages.forEach(page => {
+            observer.observe(page);
+        });
+
+        // Tab 切换
+        const tabs = document.querySelectorAll('.portfolio-tab');
+        const tabContents = document.querySelectorAll('.works-container');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.getAttribute('data-tab');
+                
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === targetTab) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // 展开全文功能
+        function toggleWork(btn) {
+            const workCard = btn.closest('.work-card');
+            const workFull = workCard.querySelector('.work-full');
+            const span = btn.querySelector('span');
+            
+            workFull.classList.toggle('expanded');
+            btn.classList.toggle('expanded');
+            
+            if (workFull.classList.contains('expanded')) {
+                span.textContent = '收起全文';
+            } else {
+                span.textContent = '展开全文';
+            }
+        }
+
+        // 交叠卡片鼠标跟随效果
+        document.querySelectorAll('.wechat-slider-wrapper').forEach(wrapper => {
+            const cards = wrapper.querySelectorAll('.wechat-slide-card');
+            
+            wrapper.addEventListener('mousemove', (e) => {
+                const rect = wrapper.getBoundingClientRect();
+                const mouseX = e.clientX - rect.left;
+                const centerX = rect.width / 2;
+                
+                cards.forEach((card, index) => {
+                    const cardRect = card.getBoundingClientRect();
+                    const cardCenterX = cardRect.left + cardRect.width / 2 - rect.left;
+                    const distance = mouseX - cardCenterX;
+                    const maxDistance = 200;
+                    
+                    if (Math.abs(distance) < maxDistance) {
+                        const ratio = 1 - Math.abs(distance) / maxDistance;
+                        const translateY = -ratio * 20;
+                        const scale = 1 + ratio * 0.06;
+                        const zIndex = Math.round(ratio * 10);
+                        
+                        card.style.transform = `translateY(${translateY}px) scale(${scale})`;
+                        card.style.zIndex = zIndex;
+                        card.style.opacity = 0.5 + ratio * 0.5;
+                        card.style.filter = `brightness(${0.7 + ratio * 0.3})`;
+                    } else {
+                        card.style.transform = '';
+                        card.style.zIndex = 0;
+                        card.style.opacity = '0.5';
+                        card.style.filter = 'brightness(0.7)';
+                    }
+                });
+            });
+            
+            wrapper.addEventListener('mouseleave', () => {
+                cards.forEach(card => {
+                    card.style.transform = '';
+                    card.style.zIndex = '';
+                    card.style.opacity = '';
+                    card.style.filter = '';
+                });
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
